@@ -114,8 +114,6 @@ def get_ont(olt: Olt, sn: str) -> dict | None:
     else:
         mac = None
 
-    last_down_cause = _get(session, "last_down_cause", ont)
-
     return {
         "id": ont.ont_id,
         "ifindex": ont.ifindex,
@@ -132,7 +130,7 @@ def get_ont(olt: Olt, sn: str) -> dict | None:
         # },
         "last_up": decode_datetime(_get(session, "last_up", ont)),
         "last_down": decode_datetime(_get(session, "last_down", ont)),
-        "last_down_cause": OntLastDownCause(last_down_cause).name if last_down_cause else None,
+        "last_down_cause": OntLastDownCause(_get(session, "last_down_cause", ont)).name,
         "distance": check_none(_get(session, "distance", ont)),
         # "last_dying_gasp": decode_datetime(_get(session, "last_dying_gasp", ont)),
         "eth": [

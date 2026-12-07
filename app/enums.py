@@ -149,7 +149,7 @@ class TaskType(IntEnum):
 #     unknown = -1
 
 
-class OntLastDownCause(Enum):
+class OntLastDownCause(MultiValueEnum):
     LOS = 1
     LOSi = 2
     LOFi = 3
@@ -171,14 +171,14 @@ class OntLastDownCause(Enum):
     broadcast_attack = 34
     operator_check_fail = 35
     rogue = 37
-    invalid = -1
+    invalid = -1, None
 
 
 class EthDuplexMode(MultiValueEnum):
     half = 1, 4
     full = 2, 5
     autoneg = 3
-    invalid = -1
+    invalid = -1, None
 
 
 # class GroupLocation(Enum):
