@@ -141,7 +141,7 @@ def get_ont(olt: Olt, sn: str) -> dict | None:
                 "status": convert_status(_get(session, "eth_status", ont, i, default=False)),
                 "actual_status": convert_status(_get(session, "eth_actual_status", ont, i, default=False))
             }
-            for i in range(1, _get(session, "eth_count", ont, default=0) + 1)
+            for i in range(1, min(4, _get(session, "eth_count", ont, default=0)) + 1)
         ],
         "catv": [
             {
@@ -149,7 +149,7 @@ def get_ont(olt: Olt, sn: str) -> dict | None:
                 "status": convert_status(_get(session, "catv_status", ont, i, default=False)),
                 "actual_status": convert_status(_get(session, "catv_actual_status", ont, i, default=False))
             }
-            for i in range(1, _get(session, "catv_count", ont, default=0) + 1)
+            for i in range(1, min(2, _get(session, "catv_count", ont, default=0)) + 1)
         ],
         "model": check_none(_get(session, "model", ont)),
         "tx": check_none(_get(session, "tx", ont, default=0) / 100),
